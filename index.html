@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word Relay · Loomis Chaffee AI Club</title>
+<style>
+:root{--ink:#162c28;--green:#12664e;--mint:#c5ecd2;--paper:#faf9f3;--line:#ccd3c8;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}header,main{max-width:1100px;margin:auto;padding:24px clamp(16px,4vw,50px)}header{display:flex;align-items:center;gap:12px;font-weight:700;border-bottom:1px solid var(--line)}.logo{background:var(--green);color:white;padding:5px 8px;border-radius:6px}.club{margin-left:auto;font-size:.85rem;font-weight:500}section{padding:clamp(18px,4vw,48px) 0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:1.06;margin:12px 0 20px}h1{font-size:clamp(3.2rem,8vw,7rem)}h2{font-size:clamp(2.2rem,5vw,4rem)}h3{margin:28px 0 8px}p{line-height:1.55;max-width:55ch}.kicker,legend,label{font-size:.78rem;font-weight:bold;letter-spacing:.09em;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:7%;align-items:center;min-height:55vh}.art,.diagram{background-color:#eff3e9;background-image:linear-gradient(#dbe2d9 1px,transparent 1px),linear-gradient(90deg,#dbe2d9 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--line);border-radius:16px}.art{width:100%;display:block}.intro{font-size:1.18rem}.rule{border-top:1px solid var(--line);padding:22px 0;display:flex;gap:32px;align-items:baseline}.rule strong{white-space:nowrap}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:11px 17px}button:hover{border-color:var(--green)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ce8423;outline-offset:3px}.primary{background:var(--green);color:white;border:1px solid var(--green);font-weight:bold}.primary:disabled{opacity:.45;cursor:default}.hero button{margin-top:12px}input[type=text],textarea{width:100%;padding:15px;border:1px solid #819586;border-radius:9px;background:white;color:var(--ink);margin:10px 0;font-size:1.2rem}fieldset{margin:20px 0;border:0;padding:0}fieldset label{display:inline-block;padding:12px;background:white;border:1px solid var(--line);border-radius:8px;letter-spacing:0;text-transform:none;font-size:1rem}legend{margin-bottom:8px}.form{max-width:700px}.tokens{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 36px}.tokens button{font-family:Georgia,serif;font-size:clamp(1.3rem,3vw,2.1rem);overflow-wrap:anywhere;max-width:100%}[aria-pressed=true],.lit{background:var(--mint);border-color:var(--green)}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.quiet{background:transparent}.diagram,.matrix{overflow:auto;max-width:100%;margin:16px 0}.diagram svg{display:block}.diagram text{font:17px Georgia,serif;fill:var(--ink)}.diagram g{cursor:pointer}.diagram g:focus-visible rect{stroke:#be701b;stroke-width:3}.response{font:1.5rem/1.7 Georgia,serif;overflow-wrap:anywhere}.response button{font:inherit;padding:0 3px;border-radius:4px;background:transparent;border:1px solid transparent}.response button[aria-pressed=true]{background:var(--mint);border-color:var(--green)}table{border-collapse:separate;border-spacing:3px;font-size:.85rem}th,td{text-align:center;padding:6px;min-width:42px}th:first-child{position:sticky;left:0;background:var(--paper);text-align:left}td{background:#fff;border:1px solid var(--line);border-radius:4px}.masked{background:#e6e7e1;color:#626b64}.one{background:var(--green);color:white;font-weight:bold}tr.active th{background:var(--mint)}tr.active td{border-bottom:3px solid var(--green)}small{display:block;font:11px system-ui;color:#4c6257}.legend{font-size:.9rem}.detail{font-weight:600}.panel{margin-top:24px;border-top:1px solid var(--line)}[hidden]{display:none!important}@media(max-width:650px){.hero{grid-template-columns:1fr}.art{margin:20px 0;max-width:360px}.rule{display:block}.club{font-size:.72rem}}
+
+/* Shared surfaces and navigation */
+:root{--ink:#243329;--paper:#fafaf5;--green:#245f45;--mint:#deedc3;--line:#d9dfd3}
+body{min-height:100vh}
+header,main{max-width:1140px}
+header{height:76px;padding-block:14px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo{border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font:24px/1 Georgia}
+.club{color:#596558}
+#home-link{padding:8px 12px;font-weight:600;font-size:.86rem}
+section:not([hidden]){animation:arrive .24s ease-out both}
+.hero{min-height:clamp(360px,57vh,540px);gap:9%;padding:24px 0 36px}
+.hero h1{font-size:clamp(3.7rem,7.1vw,6.4rem);margin:12px 0}
+.hero h1 span{color:#76a65b}
+.kicker,legend,label,.example-top{font-size:.72rem;letter-spacing:.1em}
+.kicker{color:var(--green)}
+.intro{max-width:34ch;color:#505f54;font-size:1.14rem}
+button{transition:background-color .16s,border-color .16s,transform .16s}
+button:active:not(:disabled){transform:translateY(1px)}
+.primary{padding:13px 20px}
+.primary:hover:not(:disabled){background:#184c36}
+.example{margin:0;background:#eff3e8;border:1px solid #d2dbca;border-radius:18px;overflow:hidden}
+.example-top{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;border-bottom:1px solid #d2dbca;font-weight:bold;text-transform:uppercase}
+.example-top span:last-child{text-transform:none;letter-spacing:0;font-weight:500;color:#54634e;font-size:.82rem}
+.example svg{display:block;width:100%;background-image:radial-gradient(#cad4bd .8px,transparent .8px);background-size:14px 14px}
+.example figcaption{background:#f5f7ee;border-top:1px solid #d2dbca;padding:13px 20px;font-size:.9rem;color:#4f5c51}
+.example-arrow{stroke-dasharray:1;animation:draw .7s ease-out both}
+.rule{gap:20px;justify-content:space-between;font-size:.94rem;color:#526057}
+.rule strong{color:var(--ink)}
+.surface{max-width:730px;margin:0 auto;padding:clamp(20px,4vw,44px);background:#fffffc;border:1px solid var(--line);border-radius:20px}
+input[type=text],textarea{background:#fafbf6;border-color:#c0cbbb}
+textarea{resize:vertical;min-height:78px}
+fieldset label{cursor:pointer;border-color:var(--line);letter-spacing:0}
+fieldset label:has(input:checked){background:var(--mint);border-color:#72905e}
+input[type=radio]{accent-color:var(--green)}
+.tokens{background:#f2f5ec;border:1px solid var(--line);border-radius:12px;padding:16px;gap:8px;margin-bottom:24px}
+.tokens button{font-size:clamp(1.25rem,3vw,1.85rem);padding:9px 14px}
+.tokens button:last-child{animation:slide-in .26s ease-out}
+.tokens button[aria-pressed=true]{background:var(--mint);border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+#story{padding:17px 20px;border-left:4px solid #82a567;background:#f0f4e9;border-radius:0 10px 10px 0}
+.response button{max-width:100%;overflow-wrap:anywhere}
+.response button:hover{background:#e5ebdb}
+.diagram rect,.diagram path{transition:fill .16s,opacity .16s}
+.detail{color:var(--green)}
+#again{margin-top:16px}
+@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes slide-in{from{opacity:.25;transform:translateX(9px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:650px){header{height:64px;gap:8px}.hero{gap:22px;min-height:0;padding-top:8px}.example{max-width:440px}.rule{display:grid;gap:8px}#home-link{margin-left:auto}.club{max-width:116px;text-align:right}header:has(#home-link:not([hidden])) .club{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<header><div class="brand"><span class="logo" aria-hidden="true">↳</span> Word Relay</div><span class="club">Loomis Chaffee AI Club</span><button id="home-link" type="button" hidden>← Home</button></header><main>
+<section id="home" aria-labelledby="home-title">
+  <div class="hero">
+    <div>
+      <div class="kicker">A next-word game</div>
+      <h1 id="home-title">Word Relay<span aria-hidden="true">.</span></h1>
+      <p class="intro">Build a sentence together, one word at a time. Then trace which words inspired each turn.</p>
+      <div class="actions"><button class="primary" id="resume" hidden>Resume game →</button><button class="primary" id="start">Start game →</button></div>
+    </div>
+    <figure class="example" aria-label="Worked example. The new word drifted links to clouds.">
+      <div class="example-top"><span>Word connections</span><span>Example</span></div>
+      <svg viewBox="0 0 400 188" aria-hidden="true">
+        <defs><marker id="demo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10" fill="#216447"/></marker></defs>
+        <path class="example-arrow" pathLength="1" d="M310 97 C310 15 83 15 83 94" fill="none" stroke="#216447" stroke-width="2.5" marker-end="url(#demo)"/>
+        <g stroke="#bdc8b6"><rect x="28" y="100" width="110" height="52" rx="10" fill="#d9edbb"/><rect x="152" y="100" width="86" height="52" rx="10" fill="#fffef9"/><rect x="252" y="100" width="116" height="52" rx="10" fill="#fffef9"/></g>
+        <g text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#233426"><text x="83" y="134">clouds</text><text x="195" y="134">had</text><text x="310" y="134">drifted</text></g>
+      </svg>
+      <figcaption>“Drifted” takes its cue from “clouds.”</figcaption>
+    </figure>
+  </div>
+  <div class="rule"><strong>How to play</strong><span>Read the last few words.</span><span>Pick the word that inspires you.</span><span>Add one word and pass.</span></div>
+</section>
+<section id="setup" hidden><form id="settings" class="form surface"><div class="kicker">Round setup</div><h2>What’s the prompt?</h2><label for="prompt">Opening words</label><textarea id="prompt" rows="3" placeholder="The clouds above the field" required></textarea><fieldset><legend>Context window</legend><label><input type="radio" name="window" value="3" checked> Last 3 words</label> <label><input type="radio" name="window" value="5"> Last 5 words</label></fieldset><button class="primary">Begin relay →</button></form></section>
+<section id="play" hidden><div class="surface"><div class="kicker" id="turn"></div><h2>What comes next?</h2><p>Click the word that inspires your next word.</p><div id="context" class="tokens"></div><form id="entry" class="form"><label for="word">Your next word</label><input id="word" type="text" autocomplete="off" placeholder="Type one word…" required><div class="actions"><button id="add" class="primary" disabled>Add word & pass →</button><button type="button" class="quiet" id="end">End round</button></div></form></div></section>
+<section id="review" hidden><div class="kicker">Round review</div><h2>Your final response</h2><div id="story" class="response"></div><div class="panel"><h3>Word connections</h3><p>Each arrow points from a new word to the earlier word its player chose. Click any word to inspect it.</p><div id="diagram" class="diagram" tabindex="0" aria-label="Scrollable word connections"></div><p id="detail" class="detail" aria-live="polite"></p></div><div class="panel"><h3>Pseudo-attention matrix</h3><p>Read across a new word’s row to see which earlier word the player picked.</p><p class="legend"><b>1</b> = chosen · <b>0</b> = visible but unchosen · <b>×</b> = unavailable</p><div id="matrix" class="matrix" tabindex="0" aria-label="Scrollable pseudo-attention matrix"></div><p>Prompt words have no recorded choices of their own. In a transformer, each attention head can spread weight across several visible tokens.</p></div><button id="again" class="primary">New game →</button></section>
+</main><script>
+'use strict';
+const el=id=>document.getElementById(id);
+let words=[],promptCount=0,span=3,choice=null,focusIndex=null;
+let roundScreen = null;
+function show(screen) {
+  for (const name of ['home', 'setup', 'play', 'review']) {
+    el(name).hidden = name !== screen;
+  }
+  el('home-link').hidden = screen === 'home';
+  if (screen === 'play' || screen === 'review') roundScreen = screen;
+  if (screen === 'home') {
+    const hasRound = roundScreen !== null;
+    el('resume').hidden = !hasRound;
+    el('resume').textContent = roundScreen === 'review' ? 'View results →' : 'Resume game →';
+    el('start').textContent = hasRound ? 'New game' : 'Start game →';
+    el('start').classList.toggle('primary', !hasRound);
+    el(hasRound ? 'resume' : 'start').focus({preventScroll:true});
+  }
+  window.scrollTo(0, 0);
+}
+el('home-link').onclick = () => show('home');
+el('resume').onclick = () => {
+  show(roundScreen);
+  if (roundScreen === 'play') {
+    if (choice === null) el('context').firstChild.focus();
+    else el('word').focus();
+  } else {
+    el('story').children[focusIndex].focus({preventScroll:true});
+  }
+};
+function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;return b}
+function setup() {
+  show('setup');
+  el('prompt').focus();
+}
+el('start').onclick=setup;el('again').onclick=setup;
+el('settings').onsubmit=e=>{e.preventDefault();const seed=el('prompt').value.trim();if(!seed){el('prompt').setCustomValidity('Enter at least one word.');el('prompt').reportValidity();return}words=seed.split(/\s+/u).map(text=>({text,source:null}));promptCount=words.length;span=Number(new FormData(e.target).get('window'));show('play');nextTurn()};
+el('prompt').oninput=()=>el('prompt').setCustomValidity('');
+function ready(){const val=el('word').value.trim();el('word').setCustomValidity(/\s/u.test(val)?'Enter one word per turn.':'');el('add').disabled=choice===null||!val}
+function nextTurn(){choice=null;el('word').value='';el('context').replaceChildren();el('turn').textContent='Turn '+(words.length-promptCount+1)+' · '+span+'-word window';words.forEach((w,i)=>{if(i<words.length-span)return;const b=button(w.text,()=>{choice=i;for(const item of el('context').children)item.setAttribute('aria-pressed',String(item===b));ready();el('word').focus()});b.setAttribute('aria-pressed','false');el('context').append(b)});ready();el('context').firstChild.focus()}
+el('word').oninput=ready;el('entry').onsubmit=e=>{e.preventDefault();const text=el('word').value.trim();if(choice===null||!text||/\s/u.test(text))return;words.push({text,source:choice});nextTurn()};
+function svg(tag,attrs){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node}
+function graph(){const measure=document.createElement('canvas').getContext('2d');measure.font='17px Georgia';let left=16;const positions=words.map(w=>{const width=Math.max(54,Math.ceil(measure.measureText(w.text).width)+27);const p={x:left,width,mid:left+width/2};left+=width+12;return p});const s=svg('svg',{width:left+4,height:168});s.innerHTML='<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#357e65"/></marker></defs>';for(let i=promptCount;i<words.length;i++){const j=words[i].source,x=positions[i].mid,y=positions[j].mid,h=93-16*(i-j);s.append(svg('path',{d:'M '+(x+5)+' 107 C '+(x+5)+' '+h+' '+(y-5)+' '+h+' '+(y-5)+' 104',fill:'none',stroke:'#357e65','stroke-width':2,'marker-end':'url(#tip)','data-edge':i}))}positions.forEach((p,i)=>{const g=svg('g',{role:'button',tabindex:0,'aria-label':'Inspect '+words[i].text+' at position '+(i+1),'data-node':i});g.append(svg('rect',{x:p.x,y:108,width:p.width,height:36,rx:7,stroke:'#80958a',fill:'white'}));const t=svg('text',{x:p.mid,y:132,'text-anchor':'middle'});t.textContent=words[i].text;g.append(t);g.onclick=()=>inspect(i);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();inspect(i)}};s.append(g)});el('diagram').replaceChildren(s)}
+function cell(tag,value){const n=document.createElement(tag);n.textContent=value;return n}
+function matrix(){const table=document.createElement('table'),head=table.createTHead().insertRow();head.append(cell('th','New word ↓'));words.forEach((w,i)=>{const h=cell('th',w.text);h.scope='col';h.append(cell('small','#'+(i+1)));head.append(h)});const body=table.createTBody();for(let i=promptCount;i<words.length;i++){const r=body.insertRow();r.dataset.row=i;const h=cell('th',words[i].text);h.scope='row';h.append(cell('small','#'+(i+1)));r.append(h);words.forEach((w,j)=>{const v=j===words[i].source?'1':j<i&&j>=i-span?'0':'×';const c=cell('td',v);c.className=v==='1'?'one':v==='×'?'masked':'';r.append(c)})}el('matrix').replaceChildren(table)}
+function inspect(i){focusIndex=i;const src=words[i].source;Array.from(el('story').children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));for(const g of el('diagram').querySelectorAll('[data-node]')){const k=Number(g.dataset.node);g.firstChild.setAttribute('fill',k===i?'#c5ecd2':k===src?'#f8df9d':'white')}for(const p of el('diagram').querySelectorAll('[data-edge]')){const active=Number(p.dataset.edge)===i;p.setAttribute('opacity',active||src===null?1:.35);p.setAttribute('stroke-width',active?3:2)}for(const r of el('matrix').querySelectorAll('[data-row]'))r.classList.toggle('active',Number(r.dataset.row)===i);el('detail').textContent=src===null?'“'+words[i].text+'” (#'+(i+1)+') belongs to the opening prompt.':'“'+words[i].text+'” (#'+(i+1)+') was inspired by “'+words[src].text+'” (#'+(src+1)+').';const view=el('matrix');if(src!==null){const row=view.querySelector('.active'),picked=row.querySelector('.one');view.scrollLeft=Math.max(0,picked.offsetLeft-view.offsetLeft-view.clientWidth/2)}const node=el('diagram').querySelector('[data-node="'+i+'"] rect');el('diagram').scrollLeft=Math.max(0,Number(node.getAttribute('x'))-el('diagram').clientWidth*.72)}
+el('end').onclick=()=>{show('review');el('story').replaceChildren();words.forEach((w,i)=>{el('story').append(button(w.text,()=>inspect(i)),document.createTextNode(' '))});graph();matrix();inspect(words.length-1)};
+</script></html>
